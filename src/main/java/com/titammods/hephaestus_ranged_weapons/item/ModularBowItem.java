@@ -141,7 +141,7 @@ public abstract class ModularBowItem extends ModularRangedItem {
             shot = tool.copyWithCount(1);
             tool.shrink(1);
         }
-        ThrownTool thrown = new ThrownTool(level, player, shot, damage, !creative);
+        ThrownTool thrown = new ThrownTool(level, player, shot, damage, !creative, bow);
         thrown.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, 3.0f * power, 1.0f);
         level.addFreshEntity(thrown);
     }

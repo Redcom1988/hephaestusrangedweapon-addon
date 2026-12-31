@@ -18,6 +18,7 @@ public class ModularArrow extends AbstractArrow implements ItemSupplier {
 
     private static final EntityDataAccessor<ItemStack> STACK =
             SynchedEntityData.defineId(ModularArrow.class, EntityDataSerializers.ITEM_STACK);
+    private ItemStack xpWeapon = ItemStack.EMPTY;
 
     public ModularArrow(EntityType<? extends ModularArrow> type, Level level) {
         super(type, level);
@@ -26,6 +27,7 @@ public class ModularArrow extends AbstractArrow implements ItemSupplier {
     public ModularArrow(Level level, LivingEntity owner, ItemStack ammo, ItemStack weapon, double baseDamage) {
         super(RangedEntities.MODULAR_ARROW.get(), owner, level, ammo.copyWithCount(1), weapon);
         this.setItemStack(ammo.copyWithCount(1));
+        this.xpWeapon = weapon == null ? ItemStack.EMPTY : weapon.copy();
         this.setBaseDamage(baseDamage);
     }
 
@@ -55,9 +57,19 @@ public class ModularArrow extends AbstractArrow implements ItemSupplier {
         this.setItemStack(stack);
     }
 
+    public ItemStack getXpWeapon() {
+        return xpWeapon;
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+    }
+
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.setItemStack(this.getPickupItemStackOrigin());
+        if (this.xpWeapon.isEmpty()) this.xpWeapon = this.getPickupItemStackOrigin().copy();
     }
 }

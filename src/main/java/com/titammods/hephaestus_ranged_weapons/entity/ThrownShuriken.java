@@ -11,6 +11,7 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -51,6 +52,16 @@ public class ThrownShuriken extends ThrowableItemProjectile {
         }
         if (target instanceof LivingEntity living && living != this.getOwner()) {
             living.hurt(this.damageSources().thrown(this, this.getOwner()), damage);
+        }
+    }
+
+    @Override
+    protected void onHitBlock(BlockHitResult result) {
+        super.onHitBlock(result);
+        if (!this.level().isClientSide() && !this.isRemoved()) {
+            ItemStack stack = this.getItem();
+            if (!stack.isEmpty()) this.spawnAtLocation(stack.copy());
+            this.discard();
         }
     }
 
