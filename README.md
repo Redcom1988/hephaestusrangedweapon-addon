@@ -1,0 +1,86 @@
+# Hephaestus Ranged Weapons
+
+An addon for **Hephaestus Tools 1.1.0 on Minecraft 1.21.1 / NeoForge**.
+It ports the ranged weapon ideas from Tinkers Construct 3.12.1 (Minecraft 1.20.1 / Forge).
+
+## Versions
+
+- Minecraft: **1.21.1**
+- NeoForge: **21.1.220 or newer**
+- Hephaestus Tools: **1.1.0 or newer** (the 1.21.1 build)
+- TitamLib: **1.0.3 or newer**
+- Player Animation Library: **1.1.0 or newer** (1.1.6 is used for the build, 1.1.7 works)
+
+Hephaestus Tools 1.1.0 for 1.21.1 does not have bow parts. This addon adds its own `bow_limb` and `bowstring` parts, casts, textures, and recipes.
+
+## Items
+
+| Item | Parts | Behaviour |
+| --- | --- | --- |
+| Shortbow | bow limb, tool handle, bowstring | Fast draw, lower damage. |
+| Longbow | 2 bow limbs, tool handle, bowstring | Slow draw, high damage. Supports Ballista. |
+| Crossbow | bow limb, tool handle, bowstring | Loads one shot, then fires on the next use. |
+| Javelin | small blade, tool handle, bow limb, tool binding | Left click to stab. Hold right click to charge and throw. The thrown javelin drops as an item. |
+| Shuriken | 2 arrow heads | Stackable to 16. Each throw uses one item. |
+| Modular Arrow | arrow head, tool handle, fletching | Works in vanilla bows and in this addon's bows. The head adds bonus damage. |
+
+New parts: `bow_limb`, `bowstring`, `arrow_head`, and `fletching`. Each has a cast and casting/melting recipes.
+
+## Upgrades
+
+- `power` (max 5): +0.5 base projectile damage per level.
+- `quick_draw` (max 3): +25% draw and load speed per level. It also speeds up the javelin throw.
+- `multishot` (max 1): fires three projectiles in a spread and uses three ammo.
+- `bulk_quiver` (max 3): stores 128 backup arrows per level. Used after your inventory arrows run out.
+- `trick_quiver` (max 1): stores three arrow types, up to 32 each.
+- `ballista` (max 1): a longbow fires the tool in your other hand. It deals 3 durability damage to that tool. Longbow only.
+
+### Quiver controls
+
+- **Load:** sneak and use the bow or crossbow. This moves arrows from your inventory into the quiver.
+- **Trick Quiver select:** attack an entity to cycle the three slots and the off state.
+- **Fire:** use the bow or crossbow normally. The trick quiver uses its selected slot first, then your inventory, then the bulk quiver.
+
+Built-in Hephaestus Tools upgrades and material stats also apply.
+`Sharpness` adds melee damage, which feeds the projectile damage formula. `Flame` sets fired projectiles on fire.
+Quiver and Ballista upgrades use the normal `COMBAT` role. Other combat tools can take them, but only bows, crossbows, and the longbow use their effects.
+
+## Not ported yet
+
+- Throwing axe and fishing rod.
+- Quiver screens. This version loads and selects with player actions instead.
+- Firing a tool from the quiver with Ballista. This version uses the tool in your other hand.
+- Ranged-only modifiers: freezing, impaling, punch, scope, sinistral, crystalline, holy, and bouncing arrows.
+- Tinkers' exact material stat types for limbs, grips, shafts, and fletching.
+- Entity modifiers on projectiles.
+- Modifier overlay textures on item models.
+
+## Build
+
+Hephaestus Tools from the `1.21/main` branch must be in your local Maven repository first:
+
+```bash
+cd ../hephaestustools
+git checkout 1.21/main
+./gradlew publishToMavenLocal
+cd ../hephaestusrangedweapons
+./gradlew build
+```
+
+The built jar is in `build/libs/`:
+
+`hephaestus_ranged_weapons-neoforge-1.21.1-0.1.0.jar`
+
+## Assets and licence
+
+Code is MIT licensed. See `LICENSE`.
+
+Textures are copied or adapted from **Tinkers Construct** (MIT, Copyright (c) 2022 SlimeKnights).
+See `LICENSE-TinkersConstruct.txt`.
+
+- `shortbow` limb and pull textures combine the Tinkers longbow top and bottom limb textures.
+- `longbow`, `crossbow`, `javelin`, `shuriken`, and `arrow` layers use the matching Tinkers textures.
+- Part and cast art, and upgrade icons, use the matching Tinkers textures.
+- `arrow_head_cast` uses the Tinkers `cast/arrow` texture for now.
+
+Material tinting is done at runtime by Hephaestus Tools. The textures stay grayscale.

@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "xycraft_world"
+    }
+  ],
+  "type": "hephaestus:melting",
+  "fuel": {
+    "amount": 50,
+    "id": "minecraft:lava"
+  },
+  "ingredient": {
+    "components": {
+      "hephaestus_tools:part_material": "hephaestus_tools:xychorium"
+    },
+    "items": "hephaestus_ranged_weapons:bowstring",
+    "strict": false,
+    "type": "neoforge:components"
+  },
+  "result": {
+    "amount": 90,
+    "id": "hephaestus:molten_xychorium"
+  },
+  "temperature": 800,
+  "time": 100
+}

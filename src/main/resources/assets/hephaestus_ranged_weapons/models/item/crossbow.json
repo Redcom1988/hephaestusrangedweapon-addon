@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "hephaestus_ranged_weapons:item/tool/crossbow/limb",
+    "layer1": "hephaestus_ranged_weapons:item/tool/crossbow/handle",
+    "layer2": "hephaestus_ranged_weapons:item/tool/crossbow/string"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "hephaestus_ranged_weapons:charged": 1
+      },
+      "model": "hephaestus_ranged_weapons:item/crossbow_charged"
+    }
+  ]
+}

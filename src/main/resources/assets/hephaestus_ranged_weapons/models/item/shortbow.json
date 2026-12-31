@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "hephaestus_ranged_weapons:item/tool/shortbow/limb",
+    "layer1": "hephaestus_ranged_weapons:item/tool/shortbow/handle",
+    "layer2": "hephaestus_ranged_weapons:item/tool/shortbow/string"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "hephaestus_ranged_weapons:pull": 0.01
+      },
+      "model": "hephaestus_ranged_weapons:item/shortbow_pulling_0"
+    },
+    {
+      "predicate": {
+        "hephaestus_ranged_weapons:pull": 0.65
+      },
+      "model": "hephaestus_ranged_weapons:item/shortbow_pulling_1"
+    },
+    {
+      "predicate": {
+        "hephaestus_ranged_weapons:pull": 0.9
+      },
+      "model": "hephaestus_ranged_weapons:item/shortbow_pulling_2"
+    }
+  ]
+}

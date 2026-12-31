@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "hephaestus_ranged_weapons:item/tool/javelin/head",
+    "layer1": "hephaestus_ranged_weapons:item/tool/javelin/handle",
+    "layer2": "hephaestus_ranged_weapons:item/tool/javelin/guard",
+    "layer3": "hephaestus_ranged_weapons:item/tool/javelin/grip"
+  }
+}

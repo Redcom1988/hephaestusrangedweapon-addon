@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "hephaestus_ranged_weapons:item/tool/longbow/limb_pulling_0",
+    "layer1": "hephaestus_ranged_weapons:item/tool/longbow/limb2_pulling_0",
+    "layer2": "hephaestus_ranged_weapons:item/tool/longbow/handle",
+    "layer3": "hephaestus_ranged_weapons:item/tool/longbow/string_pulling_0"
+  }
+}

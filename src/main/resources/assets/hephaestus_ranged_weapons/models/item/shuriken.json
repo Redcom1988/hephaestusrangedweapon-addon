@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hephaestus_ranged_weapons:item/tool/shuriken/blade",
+    "layer1": "hephaestus_ranged_weapons:item/tool/shuriken/blade2"
+  }
+}
