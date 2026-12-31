@@ -98,12 +98,14 @@ The built jar is in `build/libs/`:
 
 Code is MIT licensed. See `LICENSE`.
 
-Textures are copied or adapted from **Tinkers Construct** (MIT, Copyright (c) 2022 SlimeKnights).
-See `LICENSE-TinkersConstruct.txt`.
+Textures and code behaviour are adapted from **Tinkers Construct 3** (1.20.1) and **Tinkers Construct 2** (1.12), both under the MIT License.
+See `THIRD_PARTY_NOTICES.md` for the full file list and attributions.
+See `LICENSE-TinkersConstruct.txt` (Tinkers Construct 3, Copyright (c) 2022 SlimeKnights) and `LICENSE-TinkersConstruct-1.12.txt` (Tinkers Construct 2, Copyright SlimeKnights and contributors).
 
 - `shortbow` limb and pull textures combine the Tinkers longbow top and bottom limb textures.
 - `longbow`, `crossbow`, `javelin`, `shuriken`, and `arrow` layers use the matching Tinkers textures.
-- Upgrade icons use Tinkers textures.
+- Upgrade icons use Tinkers Construct 3 textures.
+- Shuriken blade layers `blade`, `blade2`, `blade3`, `blade4` use Tinkers Construct 2 shuriken textures.
 - Bow limb, bowstring, arrow head, and fletching shapes use Tinkers part shapes.
 - Bow limb and arrow head casts are generated in the Hephaestus Tools cast style: a copper cast body with the matching part shape cut out.
 - Bowstring and fletching are part-builder parts only. They have material rules and no casts.
