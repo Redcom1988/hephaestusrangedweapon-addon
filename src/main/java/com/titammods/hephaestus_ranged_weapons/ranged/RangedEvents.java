@@ -19,6 +19,10 @@ public final class RangedEvents {
         if (player.level().isClientSide()) return;
         ItemStack weapon = player.getWeaponItem();
         if (!(weapon.getItem() instanceof ModularRangedItem)) return;
+        if (player.isCrouching() && QuiverStorage.hasQuiver(weapon)) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) QuiverMenu.open(serverPlayer, weapon);
+            return;
+        }
         if (QuiverStorage.trickLevel(weapon) <= 0) return;
         QuiverStorage.cycleTrick(player, weapon);
     }

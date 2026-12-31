@@ -26,7 +26,6 @@
   "message.hephaestus_ranged_weapons.quiver.loaded": "Stored %s arrows in the quiver.",
   "message.hephaestus_ranged_weapons.trick_quiver.selected": "Trick Quiver slot %s: %s (%s / 32)",
   "message.hephaestus_ranged_weapons.trick_quiver.off": "Trick Quiver off.",
-
   "layout.hephaestus_ranged_weapons.shortbow": "Shortbow",
   "layout.hephaestus_ranged_weapons.shortbow.description": "A quick bow. It draws fast, but hits softer than a longbow.",
   "layout.hephaestus_ranged_weapons.longbow": "Longbow",
@@ -39,7 +38,6 @@
   "layout.hephaestus_ranged_weapons.arrow.description": "Modular ammo. The head sets its bonus damage.",
   "layout.hephaestus_ranged_weapons.javelin": "Javelin",
   "layout.hephaestus_ranged_weapons.javelin.description": "A hybrid weapon. Left click to stab, or hold right click to throw it.",
-
   "upgrade.hephaestus_ranged_weapons.power": "Power",
   "upgrade.hephaestus_ranged_weapons.power.desc": "Increases projectile damage.",
   "gui.hephaestus_tools.upgrade.power.desc": "+0.5 base projectile damage per level.",
@@ -57,17 +55,18 @@
   "modifier.hephaestus_ranged_weapons.multishot.desc": "Fires three projectiles in a spread.",
   "upgrade.hephaestus_ranged_weapons.bulk_quiver": "Bulk Quiver",
   "upgrade.hephaestus_ranged_weapons.bulk_quiver.desc": "Stores backup arrows in the bow.",
-  "gui.hephaestus_tools.upgrade.bulk_quiver.desc": "Sneak and use to load arrows. Stores 128 arrows per level. Used after your inventory arrows run out.",
+  "gui.hephaestus_tools.upgrade.bulk_quiver.desc": "Sneak and use the bow or attack an entity to open the quiver. Holds 2 stacks of 64 arrows per level. Used after your inventory arrows run out.",
   "modifier.hephaestus_ranged_weapons.bulk_quiver": "Bulk Quiver",
   "modifier.hephaestus_ranged_weapons.bulk_quiver.desc": "Stores backup arrows in the bow.",
   "upgrade.hephaestus_ranged_weapons.trick_quiver": "Trick Quiver",
   "upgrade.hephaestus_ranged_weapons.trick_quiver.desc": "Stores three arrow types in the bow.",
-  "gui.hephaestus_tools.upgrade.trick_quiver.desc": "Sneak and use to load arrows. Attack an entity to change the selected slot.",
+  "gui.hephaestus_tools.upgrade.trick_quiver.desc": "Sneak and use the bow or attack an entity to open the quiver. Holds 3 slots of 32 trick arrows. Attack to change the selected slot.",
   "modifier.hephaestus_ranged_weapons.trick_quiver": "Trick Quiver",
   "modifier.hephaestus_ranged_weapons.trick_quiver.desc": "Stores three arrow types in the bow.",
   "upgrade.hephaestus_ranged_weapons.ballista": "Ballista",
   "upgrade.hephaestus_ranged_weapons.ballista.desc": "Fires your other held tool from a longbow.",
   "gui.hephaestus_tools.upgrade.ballista.desc": "Hold a melee or harvest tool in your other hand and draw a longbow. The bow fires that tool. Longbow only.",
   "modifier.hephaestus_ranged_weapons.ballista": "Ballista",
-  "modifier.hephaestus_ranged_weapons.ballista.desc": "Fires your other held tool from a longbow."
+  "modifier.hephaestus_ranged_weapons.ballista.desc": "Fires your other held tool from a longbow.",
+  "container.hephaestus_ranged_weapons.quiver": "Quiver"
 }

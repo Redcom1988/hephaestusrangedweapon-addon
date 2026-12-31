@@ -3,6 +3,7 @@ package com.titammods.hephaestus_ranged_weapons;
 import com.titammods.hephaestus_ranged_weapons.registry.RangedComponents;
 import com.titammods.hephaestus_ranged_weapons.registry.RangedEntities;
 import com.titammods.hephaestus_ranged_weapons.registry.RangedItems;
+import com.titammods.hephaestus_ranged_weapons.registry.RangedMenus;
 import com.titammods.hephaestus_ranged_weapons.ranged.RangedIntegration;
 import com.titammods.hephaestus_tools.api.HephaestusToolsApi;
 import net.neoforged.bus.api.IEventBus;
@@ -21,6 +22,7 @@ public class HephaestusRangedWeapons {
         RangedComponents.COMPONENTS.register(modBus);
         RangedItems.ITEMS.register(modBus);
         RangedEntities.ENTITIES.register(modBus);
+        RangedMenus.MENUS.register(modBus);
         HephaestusToolsApi.register(new RangedIntegration());
     }
 }

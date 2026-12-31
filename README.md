@@ -31,13 +31,14 @@ New parts: `bow_limb`, `bowstring`, `arrow_head`, and `fletching`. Each has a ca
 - `power` (max 5): +0.5 base projectile damage per level.
 - `quick_draw` (max 3): +25% draw and load speed per level. It also speeds up the javelin throw.
 - `multishot` (max 1): fires three projectiles in a spread and uses three ammo.
-- `bulk_quiver` (max 3): stores 128 backup arrows per level. Used after your inventory arrows run out.
-- `trick_quiver` (max 1): stores three arrow types, up to 32 each.
+- `bulk_quiver` (max 3): adds 2 quiver slots of 64 arrows per level. Used after your inventory arrows run out.
+- `trick_quiver` (max 1): adds three quiver slots of 32 arrows each.
 - `ballista` (max 1): a longbow fires the tool in your other hand. It deals 3 durability damage to that tool. Longbow only.
 
 ### Quiver controls
 
-- **Load:** sneak and use the bow or crossbow. This moves arrows from your inventory into the quiver.
+- **Open the quiver:** sneak and use the bow or crossbow, or sneak and attack an entity.
+- **Load:** put arrows into the quiver slots. Bulk Quiver gives 2 slots of 64 per level. Trick Quiver gives 3 slots of 32.
 - **Trick Quiver select:** attack an entity to cycle the three slots and the off state.
 - **Fire:** use the bow or crossbow normally. The trick quiver uses its selected slot first, then your inventory, then the bulk quiver.
 
@@ -52,7 +53,6 @@ Tools use a Hephaestus-style custom item renderer (`RangedToolRenderer`). It dra
 ## Not ported yet
 
 - Throwing axe and fishing rod.
-- Quiver screens. This version loads and selects with player actions instead.
 - Firing a tool from the quiver with Ballista. This version uses the tool in your other hand.
 - Ranged-only modifiers: freezing, impaling, punch, scope, sinistral, crystalline, holy, and bouncing arrows.
 - Tinkers' exact material stat types for limbs, grips, shafts, and fletching.

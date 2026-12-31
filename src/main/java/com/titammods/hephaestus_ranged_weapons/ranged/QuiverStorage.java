@@ -5,8 +5,6 @@ import com.titammods.hephaestus_ranged_weapons.registry.RangedComponents;
 import com.titammods.hephaestus_tools.tools.nbt.ToolStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -15,14 +13,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * Quiver support for bows and crossbows. Loading uses sneak + use, and a trick quiver
- * cycles its selected arrow when the player attacks an entity.
- */
+/** Quiver storage and controls for bows and crossbows. */
 public final class QuiverStorage {
 
-    public static final int BULK_PER_LEVEL = 128;
-    public static final int TRICK_SLOTS = QuiverData.TRICK_SLOTS;
+    public static final int BULK_SLOTS_PER_LEVEL = 2;
+    public static final int BULK_LIMIT = QuiverData.BULK_LIMIT;
+    public static final int TRICK_SLOTS_PER_LEVEL = 3;
     public static final int TRICK_LIMIT = QuiverData.TRICK_LIMIT;
 
     private QuiverStorage() {}
@@ -35,8 +31,16 @@ public final class QuiverStorage {
         return ToolStack.isInitialized(tool) ? RangedUpgrades.level(tool, RangedUpgrades.TRICK_QUIVER) : 0;
     }
 
+    public static int bulkSlots(ItemStack tool) {
+        return Math.min(QuiverData.MAX_BULK_SLOTS, bulkLevel(tool) * BULK_SLOTS_PER_LEVEL);
+    }
+
+    public static int trickSlots(ItemStack tool) {
+        return trickLevel(tool) > 0 ? QuiverData.TRICK_SLOTS : 0;
+    }
+
     public static boolean hasQuiver(ItemStack tool) {
-        return bulkLevel(tool) > 0 || trickLevel(tool) > 0;
+        return bulkSlots(tool) > 0 || trickSlots(tool) > 0;
     }
 
     public static QuiverData data(ItemStack tool) {
@@ -51,26 +55,44 @@ public final class QuiverStorage {
     /** Returns the next ammo stack that would be used, without removing it. */
     public static ItemStack peekAmmo(Player player, ItemStack tool) {
         QuiverData data = data(tool);
-        if (trickLevel(tool) > 0 && data.selected() < TRICK_SLOTS) {
+        if (trickSlots(tool) > 0 && data.selected() < QuiverData.TRICK_SLOTS) {
             ItemStack selected = data.trick().get(data.selected());
             if (!selected.isEmpty()) return selected;
         }
         ItemStack inventoryAmmo = RangedAmmo.find(player, RangedAmmo.ARROWS);
         if (!inventoryAmmo.isEmpty()) return inventoryAmmo;
-        if (bulkLevel(tool) > 0 && !data.bulk().isEmpty()) return data.bulk();
+        int bulkSlots = bulkSlots(tool);
+        for (int i = 0; i < bulkSlots; i++) {
+            ItemStack bulk = data.bulk().get(i);
+            if (!bulk.isEmpty()) return bulk;
+        }
         return ItemStack.EMPTY;
     }
 
     public static boolean hasAmmo(Player player, ItemStack tool, boolean creative) {
         if (creative) return true;
+        if (!peekAmmoWithoutCreative(player, tool).isEmpty()) return true;
+        return false;
+    }
+
+    private static ItemStack peekAmmoWithoutCreative(Player player, ItemStack tool) {
         QuiverData data = data(tool);
-        if (trickLevel(tool) > 0 && data.selected() < TRICK_SLOTS && !data.trick().get(data.selected()).isEmpty()) return true;
-        if (!RangedAmmo.find(player, RangedAmmo.ARROWS).isEmpty()) return true;
-        return bulkLevel(tool) > 0 && !data.bulk().isEmpty();
+        if (trickSlots(tool) > 0 && data.selected() < QuiverData.TRICK_SLOTS) {
+            ItemStack selected = data.trick().get(data.selected());
+            if (!selected.isEmpty()) return selected;
+        }
+        ItemStack inventoryAmmo = RangedAmmo.find(player, RangedAmmo.ARROWS);
+        if (!inventoryAmmo.isEmpty()) return inventoryAmmo;
+        int bulkSlots = bulkSlots(tool);
+        for (int i = 0; i < bulkSlots; i++) {
+            ItemStack bulk = data.bulk().get(i);
+            if (!bulk.isEmpty()) return bulk;
+        }
+        return ItemStack.EMPTY;
     }
 
     /**
-     * Removes up to {@code count} arrows from the trick quiver, the inventory, and the bulk quiver,
+     * Removes up to {@code count} arrows from the selected trick slot, the inventory, and the bulk quiver,
      * in that order. A creative player gets arrows without removing them.
      */
     public static List<ItemStack> takeAmmo(Player player, ItemStack tool, int count, boolean creative) {
@@ -94,10 +116,10 @@ public final class QuiverStorage {
     }
 
     private static boolean takeTrick(ItemStack tool, boolean creative, List<ItemStack> out) {
-        if (trickLevel(tool) <= 0) return false;
+        if (trickSlots(tool) <= 0) return false;
         QuiverData data = data(tool);
         int selected = data.selected();
-        if (selected < 0 || selected >= TRICK_SLOTS) return false;
+        if (selected < 0 || selected >= QuiverData.TRICK_SLOTS) return false;
         List<ItemStack> trick = new ArrayList<>(data.trick());
         ItemStack stored = trick.get(selected);
         if (stored.isEmpty()) return false;
@@ -110,96 +132,39 @@ public final class QuiverStorage {
     }
 
     private static boolean takeBulk(ItemStack tool, boolean creative, List<ItemStack> out) {
-        if (bulkLevel(tool) <= 0) return false;
+        int slots = bulkSlots(tool);
+        if (slots <= 0) return false;
         QuiverData data = data(tool);
-        ItemStack bulk = data.bulk();
-        if (bulk.isEmpty()) return false;
-        out.add(bulk.copyWithCount(1));
-        if (creative) return true;
-        ItemStack left = bulk.copyWithCount(bulk.getCount() - 1);
-        save(tool, data.withBulk(left.getCount() <= 0 ? ItemStack.EMPTY : left));
-        return true;
-    }
-
-    /** Moves arrows from the player's inventory into the quiver. Returns the moved amount. */
-    public static int loadFromInventory(Player player, ItemStack tool) {
-        int trickLv = trickLevel(tool);
-        int bulkLv = bulkLevel(tool);
-        if (trickLv <= 0 && bulkLv <= 0) return 0;
-
-        QuiverData data = data(tool);
-        List<ItemStack> trick = new ArrayList<>(data.trick());
-        ItemStack bulk = data.bulk();
-        int moved = 0;
-        var inventory = player.getInventory();
-
-        for (int i = 0; i < inventory.getContainerSize(); i++) {
-            ItemStack source = inventory.getItem(i);
-            if (source.isEmpty() || !RangedAmmo.ARROWS.test(source)) continue;
-
-            if (trickLv > 0) {
-                int slot = matchingTrickSlot(trick, source);
-                if (slot >= 0) {
-                    ItemStack existing = trick.get(slot);
-                    int space = TRICK_LIMIT - (existing.isEmpty() ? 0 : existing.getCount());
-                    int take = Math.min(space, source.getCount());
-                    if (take > 0) {
-                        trick.set(slot, existing.isEmpty() ? source.copyWithCount(take) : existing.copyWithCount(existing.getCount() + take));
-                        source.shrink(take);
-                        moved += take;
-                    }
-                }
-            }
-
-            if (bulkLv > 0 && !source.isEmpty()) {
-                int space = BULK_PER_LEVEL * bulkLv - (bulk.isEmpty() ? 0 : bulk.getCount());
-                boolean matches = bulk.isEmpty() || ItemStack.isSameItemSameComponents(bulk, source);
-                if (matches && space > 0) {
-                    int take = Math.min(space, source.getCount());
-                    bulk = bulk.isEmpty() ? source.copyWithCount(take) : bulk.copyWithCount(bulk.getCount() + take);
-                    source.shrink(take);
-                    moved += take;
-                }
-            }
+        List<ItemStack> bulk = new ArrayList<>(data.bulk());
+        for (int i = 0; i < slots; i++) {
+            ItemStack stored = bulk.get(i);
+            if (stored.isEmpty()) continue;
+            out.add(stored.copyWithCount(1));
+            if (creative) return true;
+            ItemStack left = stored.copyWithCount(stored.getCount() - 1);
+            bulk.set(i, left.getCount() <= 0 ? ItemStack.EMPTY : left);
+            save(tool, data.withBulk(bulk));
+            return true;
         }
-
-        if (moved > 0) {
-            save(tool, new QuiverData(bulk, trick, data.selected()));
-            player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BUNDLE_INSERT,
-                    SoundSource.PLAYERS, 1.0f, 1.0f);
-            overlay(player, Component.translatable("message.hephaestus_ranged_weapons.quiver.loaded", moved)
-                    .withStyle(ChatFormatting.GRAY));
-        }
-        return moved;
-    }
-
-    private static int matchingTrickSlot(List<ItemStack> trick, ItemStack source) {
-        for (int i = 0; i < TRICK_SLOTS; i++) {
-            ItemStack existing = trick.get(i);
-            if (!existing.isEmpty() && ItemStack.isSameItemSameComponents(existing, source) && existing.getCount() < TRICK_LIMIT) return i;
-        }
-        for (int i = 0; i < TRICK_SLOTS; i++) {
-            if (trick.get(i).isEmpty()) return i;
-        }
-        return -1;
+        return false;
     }
 
     /** Cycles the trick quiver selection. Slot 3 means the trick quiver is off. */
     public static boolean cycleTrick(Player player, ItemStack tool) {
-        if (trickLevel(tool) <= 0) return false;
+        if (trickSlots(tool) <= 0) return false;
         QuiverData data = data(tool);
         int current = data.selected();
-        for (int step = 1; step <= TRICK_SLOTS + 1; step++) {
-            int next = (current + step) % (TRICK_SLOTS + 1);
-            if (next == TRICK_SLOTS || !data.trick().get(next).isEmpty()) {
+        for (int step = 1; step <= QuiverData.TRICK_SLOTS + 1; step++) {
+            int next = (current + step) % (QuiverData.TRICK_SLOTS + 1);
+            if (next == QuiverData.TRICK_SLOTS || !data.trick().get(next).isEmpty()) {
                 save(tool, data.withSelected(next));
-                if (next == TRICK_SLOTS) {
-                    overlay(player, Component.translatable("message.hephaestus_ranged_weapons.trick_quiver.off")
-                            .withStyle(ChatFormatting.GRAY));
+                if (next == QuiverData.TRICK_SLOTS) {
+                    player.displayClientMessage(Component.translatable("message.hephaestus_ranged_weapons.trick_quiver.off")
+                            .withStyle(ChatFormatting.GRAY), true);
                 } else {
-                    overlay(player, Component.translatable("message.hephaestus_ranged_weapons.trick_quiver.selected",
+                    player.displayClientMessage(Component.translatable("message.hephaestus_ranged_weapons.trick_quiver.selected",
                                     next + 1, data.trick().get(next).getHoverName(), data.trick().get(next).getCount())
-                            .withStyle(ChatFormatting.GRAY));
+                            .withStyle(ChatFormatting.GRAY), true);
                 }
                 return true;
             }
@@ -207,32 +172,35 @@ public final class QuiverStorage {
         return false;
     }
 
-    private static void overlay(Player player, Component message) {
-        player.displayClientMessage(message, true);
-    }
-
     public static void appendTooltip(ItemStack tool, Consumer<Component> tooltip) {
         if (!ToolStack.isInitialized(tool)) return;
-        int bulkLv = bulkLevel(tool);
-        int trickLv = trickLevel(tool);
-        if (bulkLv <= 0 && trickLv <= 0) return;
+        int bulkSlots = bulkSlots(tool);
+        int trickSlots = trickSlots(tool);
+        if (bulkSlots <= 0 && trickSlots <= 0) return;
 
         QuiverData data = data(tool);
-        if (bulkLv > 0) {
-            int capacity = BULK_PER_LEVEL * bulkLv;
-            if (data.bulk().isEmpty()) {
+        if (bulkSlots > 0) {
+            int count = 0;
+            String name = null;
+            for (int i = 0; i < bulkSlots; i++) {
+                ItemStack stored = data.bulk().get(i);
+                if (stored.isEmpty()) continue;
+                count += stored.getCount();
+                if (name == null) name = stored.getHoverName().getString();
+            }
+            int capacity = bulkSlots * BULK_LIMIT;
+            if (count == 0) {
                 tooltip.accept(Component.translatable("tooltip.hephaestus_ranged_weapons.bulk_quiver.empty", capacity)
                         .withStyle(ChatFormatting.GRAY));
             } else {
-                tooltip.accept(Component.translatable("tooltip.hephaestus_ranged_weapons.bulk_quiver",
-                                data.bulk().getHoverName(), data.bulk().getCount(), capacity)
+                tooltip.accept(Component.translatable("tooltip.hephaestus_ranged_weapons.bulk_quiver", name, count, capacity)
                         .withStyle(ChatFormatting.GRAY));
             }
         }
-        if (trickLv > 0) {
+        if (trickSlots > 0) {
             tooltip.accept(Component.translatable("tooltip.hephaestus_ranged_weapons.trick_quiver.header")
                     .withStyle(ChatFormatting.GRAY));
-            for (int i = 0; i < TRICK_SLOTS; i++) {
+            for (int i = 0; i < QuiverData.TRICK_SLOTS; i++) {
                 ItemStack stored = data.trick().get(i);
                 boolean selected = data.selected() == i;
                 if (stored.isEmpty()) {
@@ -248,7 +216,7 @@ public final class QuiverStorage {
                             .withStyle(selected ? ChatFormatting.WHITE : ChatFormatting.GRAY));
                 }
             }
-            if (data.selected() == TRICK_SLOTS) {
+            if (data.selected() == QuiverData.TRICK_SLOTS) {
                 tooltip.accept(Component.translatable("tooltip.hephaestus_ranged_weapons.trick_quiver.off")
                         .withStyle(ChatFormatting.GRAY));
             }

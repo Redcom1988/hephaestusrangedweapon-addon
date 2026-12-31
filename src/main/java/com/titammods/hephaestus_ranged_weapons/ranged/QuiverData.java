@@ -10,48 +10,50 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 /** Stored quiver contents for a ranged weapon. */
-public record QuiverData(ItemStack bulk, List<ItemStack> trick, int selected) {
+public record QuiverData(List<ItemStack> bulk, List<ItemStack> trick, int selected) {
 
+    public static final int MAX_BULK_SLOTS = 6;
+    public static final int BULK_LIMIT = 64;
     public static final int TRICK_SLOTS = 3;
     public static final int TRICK_LIMIT = 32;
 
-    public static final QuiverData EMPTY = new QuiverData(ItemStack.EMPTY, emptyTrick(), 0);
+    public static final QuiverData EMPTY = new QuiverData(fixedEmpty(MAX_BULK_SLOTS), fixedEmpty(TRICK_SLOTS), 0);
 
     public static final Codec<QuiverData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            ItemStack.OPTIONAL_CODEC.optionalFieldOf("bulk", ItemStack.EMPTY).forGetter(QuiverData::bulk),
-            ItemStack.OPTIONAL_CODEC.listOf().optionalFieldOf("trick", emptyTrick()).forGetter(QuiverData::trick),
+            ItemStack.OPTIONAL_CODEC.listOf().optionalFieldOf("bulk", fixedEmpty(MAX_BULK_SLOTS)).forGetter(QuiverData::bulk),
+            ItemStack.OPTIONAL_CODEC.listOf().optionalFieldOf("trick", fixedEmpty(TRICK_SLOTS)).forGetter(QuiverData::trick),
             Codec.INT.optionalFieldOf("selected", 0).forGetter(QuiverData::selected)
     ).apply(instance, QuiverData::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, QuiverData> STREAM_CODEC = StreamCodec.composite(
-            ItemStack.OPTIONAL_STREAM_CODEC, QuiverData::bulk,
+            ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list()), QuiverData::bulk,
             ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list()), QuiverData::trick,
             ByteBufCodecs.VAR_INT, QuiverData::selected,
             QuiverData::new
     );
 
     public QuiverData {
-        bulk = bulk == null ? ItemStack.EMPTY : bulk.copy();
-        trick = normalizeTrick(trick);
+        bulk = normalize(bulk, MAX_BULK_SLOTS);
+        trick = normalize(trick, TRICK_SLOTS);
         selected = Math.max(0, Math.min(TRICK_SLOTS, selected));
     }
 
-    public static List<ItemStack> emptyTrick() {
-        return List.of(ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY);
+    public static List<ItemStack> fixedEmpty(int size) {
+        ItemStack[] out = new ItemStack[size];
+        java.util.Arrays.fill(out, ItemStack.EMPTY);
+        return List.of(out);
     }
 
-    public static List<ItemStack> normalizeTrick(List<ItemStack> input) {
-        ItemStack[] out = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
-        if (input != null) {
-            for (int i = 0; i < TRICK_SLOTS && i < input.size(); i++) {
-                ItemStack stack = input.get(i);
-                if (stack != null && !stack.isEmpty()) out[i] = stack.copy();
-            }
+    public static List<ItemStack> normalize(List<ItemStack> input, int size) {
+        ItemStack[] out = new ItemStack[size];
+        for (int i = 0; i < size; i++) {
+            ItemStack stack = input != null && i < input.size() ? input.get(i) : ItemStack.EMPTY;
+            out[i] = stack == null ? ItemStack.EMPTY : stack.copy();
         }
-        return List.of(out[0], out[1], out[2]);
+        return List.of(out);
     }
 
-    public QuiverData withBulk(ItemStack newBulk) {
+    public QuiverData withBulk(List<ItemStack> newBulk) {
         return new QuiverData(newBulk, trick, selected);
     }
 
@@ -64,6 +66,6 @@ public record QuiverData(ItemStack bulk, List<ItemStack> trick, int selected) {
     }
 
     public boolean isEmpty() {
-        return bulk.isEmpty() && trick.stream().allMatch(ItemStack::isEmpty);
+        return bulk.stream().allMatch(ItemStack::isEmpty) && trick.stream().allMatch(ItemStack::isEmpty);
     }
 }

@@ -71,8 +71,10 @@ public abstract class ModularBowItem extends ModularRangedItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!ToolStack.isUsable(stack)) return InteractionResultHolder.fail(stack);
-        if (player.isCrouching() && QuiverStorage.hasQuiver(stack)
-                && QuiverStorage.loadFromInventory(player, stack) > 0) {
+        if (player.isCrouching() && QuiverStorage.hasQuiver(stack)) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                com.titammods.hephaestus_ranged_weapons.ranged.QuiverMenu.open(serverPlayer, stack);
+            }
             return InteractionResultHolder.success(stack);
         }
         boolean ballista = supportsBallista() && RangedUpgrades.level(stack, RangedUpgrades.BALLISTA) > 0
