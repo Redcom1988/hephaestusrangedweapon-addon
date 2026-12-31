@@ -48,6 +48,19 @@ public final class QuiverStorage {
         else tool.set(RangedComponents.QUIVER.get(), data);
     }
 
+    /** Returns the next ammo stack that would be used, without removing it. */
+    public static ItemStack peekAmmo(Player player, ItemStack tool) {
+        QuiverData data = data(tool);
+        if (trickLevel(tool) > 0 && data.selected() < TRICK_SLOTS) {
+            ItemStack selected = data.trick().get(data.selected());
+            if (!selected.isEmpty()) return selected;
+        }
+        ItemStack inventoryAmmo = RangedAmmo.find(player, RangedAmmo.ARROWS);
+        if (!inventoryAmmo.isEmpty()) return inventoryAmmo;
+        if (bulkLevel(tool) > 0 && !data.bulk().isEmpty()) return data.bulk();
+        return ItemStack.EMPTY;
+    }
+
     public static boolean hasAmmo(Player player, ItemStack tool, boolean creative) {
         if (creative) return true;
         QuiverData data = data(tool);

@@ -1,9 +1,8 @@
 {
-  "parent": "minecraft:item/handheld",
+  "parent": "builtin/entity",
+  "gui_light": "front",
   "textures": {
-    "layer0": "hephaestus_ranged_weapons:item/tool/crossbow/limb",
-    "layer1": "hephaestus_ranged_weapons:item/tool/crossbow/handle",
-    "layer2": "hephaestus_ranged_weapons:item/tool/crossbow/string"
+    "particle": "hephaestus_ranged_weapons:item/tool/crossbow/limb"
   },
   "display": {
     "thirdperson_righthand": {
@@ -90,14 +89,57 @@
         1,
         1
       ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        13,
+        7
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
     }
-  },
-  "overrides": [
-    {
-      "predicate": {
-        "hephaestus_ranged_weapons:charged": 1
-      },
-      "model": "hephaestus_ranged_weapons:item/crossbow_charged"
-    }
-  ]
+  }
 }

@@ -45,6 +45,10 @@ Built-in Hephaestus Tools upgrades and material stats also apply.
 `Sharpness` adds melee damage, which feeds the projectile damage formula. `Flame` sets fired projectiles on fire.
 Quiver and Ballista upgrades use the normal `COMBAT` role. Other combat tools can take them, but only bows, crossbows, and the longbow use their effects.
 
+## Rendering
+
+Tools use a Hephaestus-style custom item renderer (`RangedToolRenderer`). It draws the registered grayscale layers and tints them by material color. The renderer also swaps in pulling limb and string layers, adds a nocked arrow while a bow is drawn, and adds an arrow to a loaded crossbow. The nocked arrow uses the ammo head material color.
+
 ## Not ported yet
 
 - Throwing axe and fishing rod.
