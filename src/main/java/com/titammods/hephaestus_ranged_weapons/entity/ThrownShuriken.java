@@ -51,6 +51,11 @@ public class ThrownShuriken extends ThrowableItemProjectile {
     }
 
     @Override
+    public boolean shouldRenderAtSqrDistance(double distance) {
+        return true;
+    }
+
+    @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_IN_GROUND, false);

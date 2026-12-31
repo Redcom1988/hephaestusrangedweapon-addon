@@ -28,9 +28,10 @@ public class ThrownToolRenderer<T extends Entity & ItemSupplier> extends EntityR
     @Override
     public void render(T entity, float yaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
-        boolean stuck = entity instanceof ThrownTool tool && tool.isInGround();
-        float yawAngle = stuck ? entity.getYRot() : Mth.lerp(partialTicks, entity.yRotO, entity.getYRot());
-        float pitchAngle = stuck ? entity.getXRot() : Mth.lerp(partialTicks, entity.xRotO, entity.getXRot());
+        ThrownTool tool = entity instanceof ThrownTool t ? t : null;
+        boolean stuck = tool != null && tool.isInGround();
+        float yawAngle = stuck ? tool.getStuckYaw() : Mth.lerp(partialTicks, entity.yRotO, entity.getYRot());
+        float pitchAngle = stuck ? tool.getStuckPitch() : Mth.lerp(partialTicks, entity.xRotO, entity.getXRot());
         poseStack.mulPose(Axis.YP.rotationDegrees(yawAngle - 90.0f));
         poseStack.mulPose(Axis.ZP.rotationDegrees(pitchAngle + 225.0f));
         poseStack.translate(0.2, -0.2, 0.0);

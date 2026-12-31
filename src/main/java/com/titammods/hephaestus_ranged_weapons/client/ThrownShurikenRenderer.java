@@ -24,17 +24,18 @@ public class ThrownShurikenRenderer extends EntityRenderer<ThrownShuriken> {
 
     @Override
     public void render(ThrownShuriken entity, float yaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        if (entity.tickCount >= 2 || !(this.entityRenderDispatcher.camera.getEntity().distanceToSqr(entity) < 12.25D)) {
-            poseStack.pushPose();
-            // Lay the star flat, then spin it around its face like Tinkers' thrown shuriken.
-            poseStack.mulPose(Axis.XP.rotationDegrees(90.0f));
-            poseStack.mulPose(Axis.YP.rotationDegrees(yaw + 90.0f + ((entity.tickCount + partialTicks) * 30.0f % 360.0f)));
-            poseStack.translate(-0.03125, -0.09375, 0.0);
-            this.itemRenderer.renderStatic(entity.getItem(), ItemDisplayContext.GROUND, packedLight,
-                    OverlayTexture.NO_OVERLAY, poseStack, buffer, entity.level(), entity.getId());
-            poseStack.popPose();
-            super.render(entity, yaw, partialTicks, poseStack, buffer, packedLight);
-        }
+        poseStack.pushPose();
+        // Tinkers 1.12 order: yaw, pitch, roll, then lay it horizontal and spin around Z.
+        poseStack.mulPose(Axis.YP.rotationDegrees(entity.getYRot()));
+        poseStack.mulPose(Axis.XP.rotationDegrees(-entity.getXRot()));
+        poseStack.mulPose(Axis.ZP.rotationDegrees((entity.getId() * 37 % 15) - 7));
+        poseStack.mulPose(Axis.XP.rotationDegrees(90.0f));
+        poseStack.mulPose(Axis.ZP.rotationDegrees((entity.tickCount + partialTicks) * 20.0f % 360.0f));
+        poseStack.translate(-0.03125, -0.09375, 0.0);
+        this.itemRenderer.renderStatic(entity.getItem(), ItemDisplayContext.GROUND, packedLight,
+                OverlayTexture.NO_OVERLAY, poseStack, buffer, entity.level(), entity.getId());
+        poseStack.popPose();
+        super.render(entity, yaw, partialTicks, poseStack, buffer, packedLight);
     }
 
     @Override

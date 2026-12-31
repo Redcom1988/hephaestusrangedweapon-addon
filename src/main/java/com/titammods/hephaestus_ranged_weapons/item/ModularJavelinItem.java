@@ -72,7 +72,7 @@ public class ModularJavelinItem extends ModifiableSwordItem {
             ItemStack shot = stack.copyWithCount(1);
             ThrownTool thrown = new ThrownTool(serverLevel, player, shot, damage, !creative, shot);
             if (RangedUpgrades.flameLevel(stack) > 0) thrown.setRemainingFireTicks(1000);
-            thrown.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, 2.6f * charge, 1.0f);
+            thrown.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, 3.4f * charge, 1.0f);
             serverLevel.addFreshEntity(thrown);
             if (!creative) stack.shrink(1);
         }

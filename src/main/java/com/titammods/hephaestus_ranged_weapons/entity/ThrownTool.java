@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 /** A thrown javelin, or a melee tool fired by a Ballista longbow. It sticks in blocks like a trident. */
@@ -29,6 +30,10 @@ public class ThrownTool extends ThrowableItemProjectile {
             SynchedEntityData.defineId(ThrownTool.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> DATA_IN_GROUND =
             SynchedEntityData.defineId(ThrownTool.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Float> DATA_STUCK_YAW =
+            SynchedEntityData.defineId(ThrownTool.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_STUCK_PITCH =
+            SynchedEntityData.defineId(ThrownTool.class, EntityDataSerializers.FLOAT);
     private boolean dropItem = true;
     private int pickupDelay = 0;
     private ItemStack xpWeapon = ItemStack.EMPTY;
@@ -53,6 +58,19 @@ public class ThrownTool extends ThrowableItemProjectile {
         return this.getEntityData().get(DATA_IN_GROUND);
     }
 
+    public float getStuckYaw() {
+        return this.getEntityData().get(DATA_STUCK_YAW);
+    }
+
+    public float getStuckPitch() {
+        return this.getEntityData().get(DATA_STUCK_PITCH);
+    }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distance) {
+        return true;
+    }
+
     public float getDamage() {
         return this.getEntityData().get(DATA_DAMAGE);
     }
@@ -66,6 +84,8 @@ public class ThrownTool extends ThrowableItemProjectile {
         super.defineSynchedData(builder);
         builder.define(DATA_DAMAGE, 4.0f);
         builder.define(DATA_IN_GROUND, false);
+        builder.define(DATA_STUCK_YAW, 0.0f);
+        builder.define(DATA_STUCK_PITCH, 0.0f);
     }
 
     @Override
@@ -79,6 +99,8 @@ public class ThrownTool extends ThrowableItemProjectile {
         tag.putFloat("damage", this.getDamage());
         tag.putBoolean("drop_item", this.dropItem);
         tag.putBoolean("in_ground", this.isInGround());
+        tag.putFloat("stuck_yaw", this.getStuckYaw());
+        tag.putFloat("stuck_pitch", this.getStuckPitch());
         tag.putInt("pickup_delay", this.pickupDelay);
     }
 
@@ -88,6 +110,8 @@ public class ThrownTool extends ThrowableItemProjectile {
         this.setDamage(tag.getFloat("damage"));
         this.dropItem = tag.getBoolean("drop_item");
         this.getEntityData().set(DATA_IN_GROUND, tag.getBoolean("in_ground"));
+        this.getEntityData().set(DATA_STUCK_YAW, tag.getFloat("stuck_yaw"));
+        this.getEntityData().set(DATA_STUCK_PITCH, tag.getFloat("stuck_pitch"));
         this.pickupDelay = tag.getInt("pickup_delay");
         if (this.xpWeapon.isEmpty()) this.xpWeapon = this.getItem().copy();
     }
@@ -105,6 +129,12 @@ public class ThrownTool extends ThrowableItemProjectile {
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
         if (!this.level().isClientSide()) {
+            Vec3 motion = this.getDeltaMovement();
+            double horizontal = Math.sqrt(motion.x * motion.x + motion.z * motion.z);
+            float yaw = horizontal > 1.0E-5 ? (float) (Math.atan2(motion.z, motion.x) * 180.0 / Math.PI) - 90.0f : this.getYRot();
+            float pitch = horizontal > 1.0E-5 ? (float) (-(Math.atan2(motion.y, horizontal) * 180.0 / Math.PI)) : this.getXRot();
+            this.getEntityData().set(DATA_STUCK_YAW, yaw);
+            this.getEntityData().set(DATA_STUCK_PITCH, pitch);
             this.getEntityData().set(DATA_IN_GROUND, true);
             this.pickupDelay = 10;
             this.setDeltaMovement(Vec3.ZERO);
