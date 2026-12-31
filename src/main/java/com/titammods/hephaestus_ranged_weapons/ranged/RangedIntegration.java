@@ -97,9 +97,7 @@ public class RangedIntegration implements ToolsExtension {
                 continue;
             }
             for (Material material : materials) {
-                if (material.headStats() != null && !material.headStats().equals(com.titammods.hephaestus_tools.materials.MaterialStats.EMPTY)) {
-                    out.accept(part.withMaterial(material.id()));
-                }
+                if (part.accepts(material.id())) out.accept(part.withMaterial(material.id()));
             }
         }
         for (Item tool : tools()) {

@@ -103,7 +103,10 @@ See `LICENSE-TinkersConstruct.txt`.
 
 - `shortbow` limb and pull textures combine the Tinkers longbow top and bottom limb textures.
 - `longbow`, `crossbow`, `javelin`, `shuriken`, and `arrow` layers use the matching Tinkers textures.
-- Part and cast art, and upgrade icons, use the matching Tinkers textures.
-- `arrow_head_cast` uses the Tinkers `cast/arrow` texture for now.
+- Upgrade icons use Tinkers textures.
+- Bow limb, bowstring, arrow head, and fletching shapes use Tinkers part shapes.
+- Bow limb and arrow head casts are generated in the Hephaestus Tools cast style: a copper cast body with the matching part shape cut out.
+- Bowstring and fletching are part-builder parts only. They have material rules and no casts.
+- Arrow head accepts structural materials. Bow limbs accept structural materials. Bowstrings accept string, leather, and flexible materials. Fletching accepts feather, leaf, paper, wool, leather, bone, wood, and similar light materials.
 
 Material tinting is done at runtime by Hephaestus Tools. The textures stay grayscale.

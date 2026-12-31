@@ -7,6 +7,7 @@ import com.titammods.hephaestus_ranged_weapons.item.ModularJavelinItem;
 import com.titammods.hephaestus_ranged_weapons.item.ModularLongbowItem;
 import com.titammods.hephaestus_ranged_weapons.item.ModularShortbowItem;
 import com.titammods.hephaestus_ranged_weapons.item.ModularShurikenItem;
+import com.titammods.hephaestus_ranged_weapons.item.RangedParts;
 import com.titammods.hephaestus_tools.tools.part.ToolPartItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -26,8 +27,8 @@ public final class RangedItems {
         return ITEMS.register(name, () -> factory.apply(new Item.Properties().stacksTo(1).durability(100)));
     }
 
-    private static DeferredItem<ToolPartItem> part(String name, int slot) {
-        return ITEMS.register(name, () -> new ToolPartItem(new Item.Properties(), slot));
+    private static <T extends ToolPartItem> DeferredItem<T> part(String name, java.util.function.Supplier<T> supplier) {
+        return ITEMS.register(name, supplier);
     }
 
     private static DeferredItem<Item> plain(String name) {
@@ -47,18 +48,20 @@ public final class RangedItems {
     public static final DeferredItem<ModularArrowItem> ARROW =
             ITEMS.register("arrow", () -> new ModularArrowItem(new Item.Properties().stacksTo(1)));
 
-    public static final DeferredItem<ToolPartItem> BOW_LIMB = part("bow_limb", 0);
-    public static final DeferredItem<ToolPartItem> BOWSTRING = part("bowstring", 2);
-    public static final DeferredItem<ToolPartItem> ARROW_HEAD = part("arrow_head", 0);
-    public static final DeferredItem<ToolPartItem> FLETCHING = part("fletching", 2);
+    public static final DeferredItem<RangedParts.BowLimbPartItem> BOW_LIMB =
+            part("bow_limb", () -> new RangedParts.BowLimbPartItem(new Item.Properties(), 0));
+    public static final DeferredItem<RangedParts.BowstringPartItem> BOWSTRING =
+            part("bowstring", () -> new RangedParts.BowstringPartItem(new Item.Properties(), 2));
+    public static final DeferredItem<RangedParts.ArrowHeadPartItem> ARROW_HEAD =
+            part("arrow_head", () -> new RangedParts.ArrowHeadPartItem(new Item.Properties(), 0));
+    public static final DeferredItem<RangedParts.FletchingPartItem> FLETCHING =
+            part("fletching", () -> new RangedParts.FletchingPartItem(new Item.Properties(), 2));
 
     public static final DeferredItem<Item> BOW_LIMB_CAST = plain("bow_limb_cast");
-    public static final DeferredItem<Item> BOWSTRING_CAST = plain("bowstring_cast");
     public static final DeferredItem<Item> ARROW_HEAD_CAST = plain("arrow_head_cast");
-    public static final DeferredItem<Item> FLETCHING_CAST = plain("fletching_cast");
 
-    public static final List<DeferredItem<ToolPartItem>> PARTS = List.of(BOW_LIMB, BOWSTRING, ARROW_HEAD, FLETCHING);
-    public static final List<DeferredItem<Item>> CASTS = List.of(BOW_LIMB_CAST, BOWSTRING_CAST, ARROW_HEAD_CAST, FLETCHING_CAST);
+    public static final List<DeferredItem<? extends ToolPartItem>> PARTS = List.of(BOW_LIMB, BOWSTRING, ARROW_HEAD, FLETCHING);
+    public static final List<DeferredItem<Item>> CASTS = List.of(BOW_LIMB_CAST, ARROW_HEAD_CAST);
     public static final List<DeferredItem<? extends Item>> WEAPONS =
             List.of(SHORTBOW, LONGBOW, CROSSBOW, JAVELIN, SHURIKEN, ARROW);
 }
