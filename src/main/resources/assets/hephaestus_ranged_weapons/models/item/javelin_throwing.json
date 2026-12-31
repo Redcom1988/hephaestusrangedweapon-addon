@@ -1,0 +1,62 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "hephaestus_ranged_weapons:item/tool/javelin/head",
+    "layer1": "hephaestus_ranged_weapons:item/tool/javelin/handle",
+    "layer2": "hephaestus_ranged_weapons:item/tool/javelin/guard",
+    "layer3": "hephaestus_ranged_weapons:item/tool/javelin/grip"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        180,
+        -5
+      ],
+      "translation": [
+        -5,
+        -2,
+        -0.2
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        5
+      ],
+      "translation": [
+        -5,
+        -2,
+        -0.2
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        5,
+        -5,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

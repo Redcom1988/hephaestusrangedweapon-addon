@@ -5,6 +5,93 @@
     "layer1": "hephaestus_ranged_weapons:item/tool/shortbow/handle",
     "layer2": "hephaestus_ranged_weapons:item/tool/shortbow/string"
   },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        -80,
+        260,
+        -40
+      ],
+      "translation": [
+        -1,
+        -2,
+        2.5
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -80,
+        -280,
+        40
+      ],
+      "translation": [
+        -1,
+        -2,
+        2.5
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1.13,
+        3.2,
+        1.13
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        1.13,
+        3.2,
+        1.13
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        180
+      ],
+      "translation": [
+        4,
+        -4,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
   "overrides": [
     {
       "predicate": {
@@ -23,6 +110,27 @@
         "hephaestus_ranged_weapons:pull": 0.9
       },
       "model": "hephaestus_ranged_weapons:item/shortbow_pulling_2"
+    },
+    {
+      "predicate": {
+        "hephaestus_ranged_weapons:pull": 0.01,
+        "hephaestus_ranged_weapons:has_ammo": 1
+      },
+      "model": "hephaestus_ranged_weapons:item/shortbow_pulling_0_arrow"
+    },
+    {
+      "predicate": {
+        "hephaestus_ranged_weapons:pull": 0.65,
+        "hephaestus_ranged_weapons:has_ammo": 1
+      },
+      "model": "hephaestus_ranged_weapons:item/shortbow_pulling_1_arrow"
+    },
+    {
+      "predicate": {
+        "hephaestus_ranged_weapons:pull": 0.9,
+        "hephaestus_ranged_weapons:has_ammo": 1
+      },
+      "model": "hephaestus_ranged_weapons:item/shortbow_pulling_2_arrow"
     }
   ]
 }

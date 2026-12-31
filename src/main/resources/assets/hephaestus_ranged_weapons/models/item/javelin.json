@@ -5,5 +5,32 @@
     "layer1": "hephaestus_ranged_weapons:item/tool/javelin/handle",
     "layer2": "hephaestus_ranged_weapons:item/tool/javelin/guard",
     "layer3": "hephaestus_ranged_weapons:item/tool/javelin/grip"
-  }
+  },
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        5,
+        -5,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "hephaestus_ranged_weapons:throwing": 1
+      },
+      "model": "hephaestus_ranged_weapons:item/javelin_throwing"
+    }
+  ]
 }

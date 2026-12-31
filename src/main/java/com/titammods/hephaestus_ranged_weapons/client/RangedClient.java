@@ -7,7 +7,6 @@ import com.titammods.hephaestus_ranged_weapons.registry.RangedItems;
 import com.titammods.hephaestus_tools.client.PartColorHandler;
 import com.titammods.hephaestus_tools.client.ToolColorHandler;
 import com.titammods.hephaestus_tools.client.renderer.ToolItemRenderer;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -32,6 +31,8 @@ public final class RangedClient {
 
     private static final ResourceLocation PULL = ResourceLocation.fromNamespaceAndPath(HephaestusRangedWeapons.MOD_ID, "pull");
     private static final ResourceLocation CHARGED = ResourceLocation.fromNamespaceAndPath(HephaestusRangedWeapons.MOD_ID, "charged");
+    private static final ResourceLocation HAS_AMMO = ResourceLocation.fromNamespaceAndPath(HephaestusRangedWeapons.MOD_ID, "has_ammo");
+    private static final ResourceLocation THROWING = ResourceLocation.fromNamespaceAndPath(HephaestusRangedWeapons.MOD_ID, "throwing");
 
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
@@ -45,10 +46,9 @@ public final class RangedClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(RangedEntities.THROWN_SHURIKEN.get(),
-                context -> new ThrownItemRenderer<>(context, 0.5f, false));
-        event.registerEntityRenderer(RangedEntities.THROWN_TOOL.get(),
-                context -> new ThrownItemRenderer<>(context, 0.75f, false));
+        event.registerEntityRenderer(RangedEntities.THROWN_SHURIKEN.get(), ThrownShurikenRenderer::new);
+        event.registerEntityRenderer(RangedEntities.THROWN_TOOL.get(), context -> new ThrownToolRenderer<>(context));
+        event.registerEntityRenderer(RangedEntities.MODULAR_ARROW.get(), context -> new ThrownToolRenderer<>(context));
     }
 
     @SubscribeEvent
@@ -58,6 +58,12 @@ public final class RangedClient {
                     (stack, level, entity, seed) -> pull(stack, entity));
             ItemProperties.register(RangedItems.LONGBOW.get(), PULL,
                     (stack, level, entity, seed) -> pull(stack, entity));
+            ItemProperties.register(RangedItems.SHORTBOW.get(), HAS_AMMO,
+                    (stack, level, entity, seed) -> hasAmmo(stack, entity));
+            ItemProperties.register(RangedItems.LONGBOW.get(), HAS_AMMO,
+                    (stack, level, entity, seed) -> hasAmmo(stack, entity));
+            ItemProperties.register(RangedItems.JAVELIN.get(), THROWING,
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
             ItemProperties.register(RangedItems.CROSSBOW.get(), CHARGED,
                     (stack, level, entity, seed) -> com.titammods.hephaestus_ranged_weapons.item.ModularCrossbowItem.isCharged(stack) ? 1.0f : 0.0f);
 
@@ -68,6 +74,11 @@ public final class RangedClient {
             layers(RangedItems.SHURIKEN.get(), "shuriken", List.of("blade", "blade2"));
             layers(RangedItems.ARROW.get(), "arrow", List.of("head", "shaft", "fletching"));
         });
+    }
+
+    private static float hasAmmo(ItemStack stack, LivingEntity entity) {
+        if (!(entity instanceof Player player)) return 0.0f;
+        return com.titammods.hephaestus_ranged_weapons.ranged.QuiverStorage.hasAmmo(player, stack, player.hasInfiniteMaterials()) ? 1.0f : 0.0f;
     }
 
     private static float pull(ItemStack stack, LivingEntity entity) {

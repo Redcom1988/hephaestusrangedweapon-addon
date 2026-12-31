@@ -1,5 +1,6 @@
 package com.titammods.hephaestus_ranged_weapons.item;
 
+import com.titammods.hephaestus_ranged_weapons.entity.ModularArrow;
 import com.titammods.hephaestus_tools.api.item.IModifiable;
 import com.titammods.hephaestus_tools.materials.Material;
 import com.titammods.hephaestus_tools.materials.MaterialId;
@@ -11,7 +12,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -43,9 +43,7 @@ public class ModularArrowItem extends ArrowItem implements IModifiable {
 
     @Override
     public AbstractArrow createArrow(Level level, ItemStack ammo, LivingEntity owner, @Nullable ItemStack weapon) {
-        Arrow arrow = new Arrow(level, owner, ammo.copyWithCount(1), weapon);
-        arrow.setBaseDamage(2.0 + bonusDamage(ammo));
-        return arrow;
+        return new ModularArrow(level, owner, ammo, weapon, 2.0 + bonusDamage(ammo));
     }
 
     @Override

@@ -4,5 +4,24 @@
     "layer0": "hephaestus_ranged_weapons:item/tool/arrow/head",
     "layer1": "hephaestus_ranged_weapons:item/tool/arrow/shaft",
     "layer2": "hephaestus_ranged_weapons:item/tool/arrow/fletching"
+  },
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "translation": [
+        2,
+        -2,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
   }
 }
