@@ -27,8 +27,9 @@ public class ThrownTool extends ThrowableItemProjectile {
 
     private static final EntityDataAccessor<Float> DATA_DAMAGE =
             SynchedEntityData.defineId(ThrownTool.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Boolean> DATA_IN_GROUND =
+            SynchedEntityData.defineId(ThrownTool.class, EntityDataSerializers.BOOLEAN);
     private boolean dropItem = true;
-    private boolean inGround = false;
     private int pickupDelay = 0;
     private ItemStack xpWeapon = ItemStack.EMPTY;
 
@@ -49,7 +50,7 @@ public class ThrownTool extends ThrowableItemProjectile {
     }
 
     public boolean isInGround() {
-        return this.inGround;
+        return this.getEntityData().get(DATA_IN_GROUND);
     }
 
     public float getDamage() {
@@ -64,6 +65,7 @@ public class ThrownTool extends ThrowableItemProjectile {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_DAMAGE, 4.0f);
+        builder.define(DATA_IN_GROUND, false);
     }
 
     @Override
@@ -76,7 +78,7 @@ public class ThrownTool extends ThrowableItemProjectile {
         super.addAdditionalSaveData(tag);
         tag.putFloat("damage", this.getDamage());
         tag.putBoolean("drop_item", this.dropItem);
-        tag.putBoolean("in_ground", this.inGround);
+        tag.putBoolean("in_ground", this.isInGround());
         tag.putInt("pickup_delay", this.pickupDelay);
     }
 
@@ -85,15 +87,15 @@ public class ThrownTool extends ThrowableItemProjectile {
         super.readAdditionalSaveData(tag);
         this.setDamage(tag.getFloat("damage"));
         this.dropItem = tag.getBoolean("drop_item");
-        this.inGround = tag.getBoolean("in_ground");
+        this.getEntityData().set(DATA_IN_GROUND, tag.getBoolean("in_ground"));
         this.pickupDelay = tag.getInt("pickup_delay");
         if (this.xpWeapon.isEmpty()) this.xpWeapon = this.getItem().copy();
     }
 
     @Override
     public void tick() {
-        if (this.inGround) {
-            if (this.pickupDelay > 0) this.pickupDelay--;
+        if (this.isInGround()) {
+            if (!this.level().isClientSide() && this.pickupDelay > 0) this.pickupDelay--;
             return;
         }
         super.tick();
@@ -103,7 +105,7 @@ public class ThrownTool extends ThrowableItemProjectile {
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
         if (!this.level().isClientSide()) {
-            this.inGround = true;
+            this.getEntityData().set(DATA_IN_GROUND, true);
             this.pickupDelay = 10;
             this.setDeltaMovement(Vec3.ZERO);
             this.setPos(result.getLocation().x, result.getLocation().y, result.getLocation().z);
@@ -145,7 +147,7 @@ public class ThrownTool extends ThrowableItemProjectile {
 
     @Override
     public void playerTouch(Player player) {
-        if (this.level().isClientSide() || !this.inGround || this.pickupDelay > 0 || player.isSpectator()) return;
+        if (this.level().isClientSide() || !this.isInGround() || this.pickupDelay > 0 || player.isSpectator()) return;
         ItemStack stack = this.getItem().copy();
         if (stack.isEmpty()) return;
         if (player.getInventory().add(stack)) {

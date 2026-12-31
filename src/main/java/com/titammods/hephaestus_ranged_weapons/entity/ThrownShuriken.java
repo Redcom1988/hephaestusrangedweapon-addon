@@ -5,6 +5,9 @@ import com.titammods.hephaestus_ranged_weapons.registry.RangedEntities;
 import com.titammods.hephaestus_ranged_weapons.registry.RangedItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,7 +24,8 @@ import net.minecraft.world.phys.Vec3;
 
 public class ThrownShuriken extends ThrowableItemProjectile {
 
-    private boolean inGround = false;
+    private static final EntityDataAccessor<Boolean> DATA_IN_GROUND =
+            SynchedEntityData.defineId(ThrownShuriken.class, EntityDataSerializers.BOOLEAN);
     private int pickupDelay = 0;
     private float damage = 2.0f;
     private boolean pickupAllowed = true;
@@ -42,10 +46,20 @@ public class ThrownShuriken extends ThrowableItemProjectile {
         return RangedItems.SHURIKEN.get();
     }
 
+    public boolean isInGround() {
+        return this.getEntityData().get(DATA_IN_GROUND);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_IN_GROUND, false);
+    }
+
     @Override
     public void tick() {
-        if (this.inGround) {
-            if (this.pickupDelay > 0) this.pickupDelay--;
+        if (this.isInGround()) {
+            if (!this.level().isClientSide() && this.pickupDelay > 0) this.pickupDelay--;
             return;
         }
         super.tick();
@@ -89,7 +103,7 @@ public class ThrownShuriken extends ThrowableItemProjectile {
                 this.discard();
                 return;
             }
-            this.inGround = true;
+            this.getEntityData().set(DATA_IN_GROUND, true);
             this.pickupDelay = 10;
             this.setDeltaMovement(Vec3.ZERO);
             this.setPos(result.getLocation().x, result.getLocation().y, result.getLocation().z);
@@ -105,7 +119,7 @@ public class ThrownShuriken extends ThrowableItemProjectile {
 
     @Override
     public void playerTouch(Player player) {
-        if (this.level().isClientSide() || !this.inGround || !this.pickupAllowed || this.pickupDelay > 0 || player.isSpectator()) return;
+        if (this.level().isClientSide() || !this.isInGround() || !this.pickupAllowed || this.pickupDelay > 0 || player.isSpectator()) return;
         ItemStack stack = this.getItem().copy();
         if (stack.isEmpty()) return;
         if (player.getInventory().add(stack)) {
@@ -125,7 +139,7 @@ public class ThrownShuriken extends ThrowableItemProjectile {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putBoolean("in_ground", this.inGround);
+        tag.putBoolean("in_ground", this.isInGround());
         tag.putInt("pickup_delay", this.pickupDelay);
         tag.putFloat("damage", this.damage);
         tag.putBoolean("pickup_allowed", this.pickupAllowed);
@@ -134,7 +148,7 @@ public class ThrownShuriken extends ThrowableItemProjectile {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        this.inGround = tag.getBoolean("in_ground");
+        this.getEntityData().set(DATA_IN_GROUND, tag.getBoolean("in_ground"));
         this.pickupDelay = tag.getInt("pickup_delay");
         this.damage = tag.getFloat("damage");
         this.pickupAllowed = tag.getBoolean("pickup_allowed");
