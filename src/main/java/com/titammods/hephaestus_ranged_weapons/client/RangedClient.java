@@ -76,7 +76,7 @@ public final class RangedClient {
             layers(RangedItems.LONGBOW.get(), "longbow", List.of("limb", "limb2", "handle", "string"));
             layers(RangedItems.CROSSBOW.get(), "crossbow", List.of("limb", "handle", "string"));
             layers(RangedItems.JAVELIN.get(), "javelin", List.of("head", "handle", "guard", "grip"));
-            layers(RangedItems.SHURIKEN.get(), "shuriken", List.of("blade", "blade2"));
+            layers(RangedItems.SHURIKEN.get(), "shuriken", List.of("blade", "blade2", "blade3", "blade4"));
             layers(RangedItems.ARROW.get(), "arrow", List.of("head", "shaft", "fletching"));
         });
     }

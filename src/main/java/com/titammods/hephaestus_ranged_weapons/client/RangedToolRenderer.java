@@ -63,7 +63,7 @@ public class RangedToolRenderer extends BlockEntityWithoutLevelRenderer {
         LAYERS.put(RangedItems.LONGBOW.get(), List.of(tex("longbow/limb"), tex("longbow/limb2"), tex("longbow/handle"), tex("longbow/string")));
         LAYERS.put(RangedItems.CROSSBOW.get(), List.of(tex("crossbow/limb"), tex("crossbow/handle"), tex("crossbow/string")));
         LAYERS.put(RangedItems.JAVELIN.get(), List.of(tex("javelin/head"), tex("javelin/handle"), tex("javelin/guard"), tex("javelin/grip")));
-        LAYERS.put(RangedItems.SHURIKEN.get(), List.of(tex("shuriken/blade"), tex("shuriken/blade2")));
+        LAYERS.put(RangedItems.SHURIKEN.get(), List.of(tex("shuriken/blade"), tex("shuriken/blade2"), tex("shuriken/blade3"), tex("shuriken/blade4")));
         LAYERS.put(RangedItems.ARROW.get(), List.of(tex("arrow/head"), tex("arrow/shaft"), tex("arrow/fletching")));
     }
 

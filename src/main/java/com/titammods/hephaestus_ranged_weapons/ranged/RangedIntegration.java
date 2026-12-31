@@ -54,8 +54,10 @@ public class RangedIntegration implements ToolsExtension {
                 ToolLayouts.in(15, 60, ModItems.TOOL_HANDLE.get()),
                 ToolLayouts.in(33, 42, RangedItems.BOWSTRING.get()))));
         out.accept(ToolLayouts.layout(NS, "shuriken", RangedItems.SHURIKEN.get(), ToolLayouts.HIDDEN, List.of(
-                ToolLayouts.in(35, 22, RangedItems.ARROW_HEAD.get()),
-                ToolLayouts.in(12, 42, RangedItems.ARROW_HEAD.get()))));
+                ToolLayouts.in(35, 22, ModItems.SMALL_BLADE.get()),
+                ToolLayouts.in(12, 42, ModItems.SMALL_BLADE.get()),
+                ToolLayouts.in(35, 55, ModItems.SMALL_BLADE.get()),
+                ToolLayouts.in(55, 35, ModItems.SMALL_BLADE.get()))));
         out.accept(ToolLayouts.layout(NS, "arrow", RangedItems.ARROW.get(), ToolLayouts.HIDDEN, List.of(
                 ToolLayouts.in(53, 22, RangedItems.ARROW_HEAD.get()),
                 ToolLayouts.in(15, 60, ModItems.TOOL_HANDLE.get()),

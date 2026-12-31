@@ -48,6 +48,10 @@ public class ThrownTool extends ThrowableItemProjectile {
         return this.xpWeapon;
     }
 
+    public boolean isInGround() {
+        return this.inGround;
+    }
+
     public float getDamage() {
         return this.getEntityData().get(DATA_DAMAGE);
     }
@@ -103,6 +107,9 @@ public class ThrownTool extends ThrowableItemProjectile {
             this.pickupDelay = 10;
             this.setDeltaMovement(Vec3.ZERO);
             this.setPos(result.getLocation().x, result.getLocation().y, result.getLocation().z);
+            this.setOldPosAndRot();
+            this.xRotO = this.getXRot();
+            this.yRotO = this.getYRot();
         }
     }
 

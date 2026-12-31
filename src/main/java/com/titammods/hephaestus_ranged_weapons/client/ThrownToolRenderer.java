@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import com.titammods.hephaestus_ranged_weapons.entity.ThrownTool;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -27,8 +28,11 @@ public class ThrownToolRenderer<T extends Entity & ItemSupplier> extends EntityR
     @Override
     public void render(T entity, float yaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) - 90.0f));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot()) + 225.0f));
+        boolean stuck = entity instanceof ThrownTool tool && tool.isInGround();
+        float yawAngle = stuck ? entity.getYRot() : Mth.lerp(partialTicks, entity.yRotO, entity.getYRot());
+        float pitchAngle = stuck ? entity.getXRot() : Mth.lerp(partialTicks, entity.xRotO, entity.getXRot());
+        poseStack.mulPose(Axis.YP.rotationDegrees(yawAngle - 90.0f));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(pitchAngle + 225.0f));
         poseStack.translate(0.2, -0.2, 0.0);
         this.itemRenderer.renderStatic(entity.getItem(), ItemDisplayContext.FIXED, packedLight,
                 OverlayTexture.NO_OVERLAY, poseStack, buffer, entity.level(), entity.getId());
