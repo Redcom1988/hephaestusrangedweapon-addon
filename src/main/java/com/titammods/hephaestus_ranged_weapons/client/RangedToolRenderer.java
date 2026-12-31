@@ -168,6 +168,12 @@ public class RangedToolRenderer extends BlockEntityWithoutLevelRenderer {
         TextureAtlasSprite missing = atlas.apply(MissingTextureAtlasSprite.getLocation());
 
         pose.pushPose();
+        // Tinkers treats the javelin as a large tool: double its geometry outside the GUI.
+        if (item == RangedItems.JAVELIN.get() && ctx != ItemDisplayContext.GUI) {
+            pose.translate(0.5f, 0.5f, 0.5f);
+            pose.scale(2.0f, 2.0f, 2.0f);
+            pose.translate(-0.5f, -0.5f, -0.5f);
+        }
         VertexConsumer vc = buffer.getBuffer(RenderType.cutout());
         for (int i = 0; i < layers.size(); i++) {
             String path = layers.get(i);
