@@ -2,6 +2,7 @@ package com.titammods.hephaestus_ranged_weapons.entity;
 
 import com.titammods.hephaestus_ranged_weapons.registry.RangedEntities;
 import com.titammods.hephaestus_ranged_weapons.registry.RangedItems;
+import com.titammods.hephaestus_tools.tools.nbt.ToolStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -32,7 +33,8 @@ public class ModularArrow extends AbstractArrow implements ItemSupplier {
         super(RangedEntities.MODULAR_ARROW.get(), owner, level, ammo.copyWithCount(1), weapon);
         this.setItemStack(ammo.copyWithCount(1));
         this.xpWeapon = weapon == null ? ItemStack.EMPTY : weapon.copy();
-        this.reclaim = reclaim;
+        if (ToolStack.isBroken(ammo)) this.pickup = Pickup.DISALLOWED;
+        this.reclaim = reclaim && this.pickup != Pickup.DISALLOWED;
         this.setBaseDamage(baseDamage);
     }
 

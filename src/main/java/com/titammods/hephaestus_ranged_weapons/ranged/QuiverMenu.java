@@ -132,6 +132,7 @@ public class QuiverMenu extends AbstractContainerMenu {
 
         @Override
         public int getMaxStackSize() {
+            if (getItem().getItem() instanceof com.titammods.hephaestus_ranged_weapons.item.ModularArrowItem) return 1;
             return limit;
         }
     }

@@ -43,9 +43,9 @@ public final class RangedItems {
     public static final DeferredItem<ModularJavelinItem> JAVELIN =
             weapon("javelin", ModularJavelinItem::new);
     public static final DeferredItem<ModularShurikenItem> SHURIKEN =
-            ITEMS.register("shuriken", () -> new ModularShurikenItem(new Item.Properties().stacksTo(16)));
+            ITEMS.register("shuriken", () -> new ModularShurikenItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<ModularArrowItem> ARROW =
-            ITEMS.register("arrow", () -> new ModularArrowItem(new Item.Properties().stacksTo(64)));
+            ITEMS.register("arrow", () -> new ModularArrowItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<ToolPartItem> BOW_LIMB = part("bow_limb", 0);
     public static final DeferredItem<ToolPartItem> BOWSTRING = part("bowstring", 2);

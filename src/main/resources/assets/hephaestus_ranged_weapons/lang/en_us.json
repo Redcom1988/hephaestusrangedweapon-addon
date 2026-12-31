@@ -55,12 +55,12 @@
   "modifier.hephaestus_ranged_weapons.multishot.desc": "Fires three projectiles in a spread.",
   "upgrade.hephaestus_ranged_weapons.bulk_quiver": "Bulk Quiver",
   "upgrade.hephaestus_ranged_weapons.bulk_quiver.desc": "Stores backup arrows in the bow.",
-  "gui.hephaestus_tools.upgrade.bulk_quiver.desc": "Sneak and use the bow or attack an entity to open the quiver. Holds 2 stacks of 64 arrows per level. Used after your inventory arrows run out.",
+  "gui.hephaestus_tools.upgrade.bulk_quiver.desc": "Sneak and use the bow or attack an entity to open the quiver. Adds 2 arrow slots per level. Normal arrows stack; modular arrows use 1 slot each.",
   "modifier.hephaestus_ranged_weapons.bulk_quiver": "Bulk Quiver",
   "modifier.hephaestus_ranged_weapons.bulk_quiver.desc": "Stores backup arrows in the bow.",
   "upgrade.hephaestus_ranged_weapons.trick_quiver": "Trick Quiver",
   "upgrade.hephaestus_ranged_weapons.trick_quiver.desc": "Stores three arrow types in the bow.",
-  "gui.hephaestus_tools.upgrade.trick_quiver.desc": "Sneak and use the bow or attack an entity to open the quiver. Holds 3 slots of 32 trick arrows. Attack to change the selected slot.",
+  "gui.hephaestus_tools.upgrade.trick_quiver.desc": "Sneak and use the bow or attack an entity to open the quiver. Adds 3 selectable arrow slots. Attack to change the selected slot.",
   "modifier.hephaestus_ranged_weapons.trick_quiver": "Trick Quiver",
   "modifier.hephaestus_ranged_weapons.trick_quiver.desc": "Stores three arrow types in the bow.",
   "upgrade.hephaestus_ranged_weapons.ballista": "Ballista",
@@ -71,7 +71,8 @@
   "container.hephaestus_ranged_weapons.quiver": "Quiver",
   "upgrade.hephaestus_ranged_weapons.reclaim": "Reclaim",
   "upgrade.hephaestus_ranged_weapons.reclaim.desc": "Thrown projectiles are never lost.",
-  "gui.hephaestus_tools.upgrade.reclaim.desc": "Thrown shurikens, arrows, and javelins drop as indestructible items after hitting an entity. Stuck projectiles can be picked up. Also works with the Netherite upgrade.",
+  "gui.hephaestus_tools.upgrade.reclaim.desc": "Projectiles that would be lost on an entity hit drop as indestructible items instead. Does not repair durability.",
   "modifier.hephaestus_ranged_weapons.reclaim": "Reclaim",
-  "modifier.hephaestus_ranged_weapons.reclaim.desc": "Thrown projectiles are never lost."
+  "modifier.hephaestus_ranged_weapons.reclaim.desc": "Thrown projectiles are never lost.",
+  "tooltip.hephaestus_ranged_weapons.bulk_quiver.slots": "Bulk Quiver: %s / %s slots used"
 }

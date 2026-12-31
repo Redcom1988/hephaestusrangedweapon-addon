@@ -117,13 +117,13 @@ public abstract class ModularBowItem extends ModularRangedItem {
         }
 
         int arrows = RangedUpgrades.level(stack, RangedUpgrades.MULTISHOT) > 0 ? 3 : 1;
-        List<ItemStack> ammo = QuiverStorage.takeAmmo(player, stack, arrows, creative);
+        List<QuiverStorage.AmmoShot> ammo = QuiverStorage.takeAmmo(player, stack, arrows, creative);
         if (ammo.isEmpty()) return;
         if (level instanceof ServerLevel serverLevel) {
             float start = arrows > 1 ? -10.0f : 0.0f;
             for (int i = 0; i < ammo.size(); i++) {
                 float uncertainty = ammo.size() > 1 ? 2.0f : 1.0f;
-                shootArrow(serverLevel, player, stack, ammo.get(i), power, start + i * (arrows > 1 ? 10.0f : 0.0f), uncertainty);
+                shootArrow(serverLevel, player, stack, ammo.get(i).stack(), power, start + i * (arrows > 1 ? 10.0f : 0.0f), uncertainty);
             }
             ToolDurability.hurt(stack, 1, serverLevel, player, WearCause.USE);
         }

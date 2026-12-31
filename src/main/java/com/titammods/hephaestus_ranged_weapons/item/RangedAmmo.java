@@ -1,5 +1,6 @@
 package com.titammods.hephaestus_ranged_weapons.item;
 
+import com.titammods.hephaestus_tools.tools.nbt.ToolStack;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArrowItem;
@@ -12,7 +13,13 @@ public final class RangedAmmo {
 
     private RangedAmmo() {}
 
-    public static final Predicate<ItemStack> ARROWS = stack -> !stack.isEmpty() && stack.is(ItemTags.ARROWS);
+    public static boolean isUsableAmmo(ItemStack stack) {
+        if (stack.isEmpty() || !stack.is(ItemTags.ARROWS)) return false;
+        if (stack.getItem() instanceof ModularArrowItem) return ToolStack.isUsable(stack);
+        return true;
+    }
+
+    public static final Predicate<ItemStack> ARROWS = RangedAmmo::isUsableAmmo;
     public static final Predicate<ItemStack> ARROWS_OR_FIREWORK = ARROWS.or(stack -> stack.is(Items.FIREWORK_ROCKET));
 
     public static ItemStack find(Player player, Predicate<ItemStack> valid) {

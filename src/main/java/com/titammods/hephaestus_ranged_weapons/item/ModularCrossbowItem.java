@@ -25,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ModularCrossbowItem extends ModularRangedItem {
@@ -97,8 +98,10 @@ public class ModularCrossbowItem extends ModularRangedItem {
         if (held < chargeTicks(stack)) return;
 
         int count = RangedUpgrades.level(stack, RangedUpgrades.MULTISHOT) > 0 ? 3 : 1;
-        List<ItemStack> loaded = QuiverStorage.takeAmmo(player, stack, count, player.hasInfiniteMaterials());
-        if (loaded.isEmpty()) return;
+        List<QuiverStorage.AmmoShot> shots = QuiverStorage.takeAmmo(player, stack, count, player.hasInfiniteMaterials());
+        if (shots.isEmpty()) return;
+        List<ItemStack> loaded = new ArrayList<>();
+        for (QuiverStorage.AmmoShot shot : shots) loaded.add(shot.stack());
         stack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.of(loaded));
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CROSSBOW_LOADING_END,
                 SoundSource.PLAYERS, 1.0f, 1.0f);

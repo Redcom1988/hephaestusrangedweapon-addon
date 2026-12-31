@@ -3,7 +3,6 @@ package com.titammods.hephaestus_ranged_weapons.entity;
 import com.titammods.hephaestus_ranged_weapons.ranged.RangedUpgrades;
 import com.titammods.hephaestus_ranged_weapons.registry.RangedEntities;
 import com.titammods.hephaestus_ranged_weapons.registry.RangedItems;
-import com.titammods.hephaestus_tools.tools.nbt.ToolStack;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
@@ -24,14 +23,18 @@ public class ThrownShuriken extends ThrowableItemProjectile {
 
     private boolean inGround = false;
     private int pickupDelay = 0;
+    private float damage = 2.0f;
+    private boolean pickupAllowed = true;
 
     public ThrownShuriken(EntityType<? extends ThrownShuriken> type, Level level) {
         super(type, level);
     }
 
-    public ThrownShuriken(Level level, LivingEntity owner, ItemStack stack) {
+    public ThrownShuriken(Level level, LivingEntity owner, ItemStack stack, float damage, boolean pickupAllowed) {
         super(RangedEntities.THROWN_SHURIKEN.get(), owner, level);
         this.setItem(stack);
+        this.damage = damage;
+        this.pickupAllowed = pickupAllowed;
     }
 
     @Override
@@ -63,18 +66,14 @@ public class ThrownShuriken extends ThrowableItemProjectile {
         super.onHitEntity(result);
         Entity target = result.getEntity();
         ItemStack stack = this.getItem();
-        float damage = 2.0f;
-        if (ToolStack.isInitialized(stack)) {
-            damage += 0.75f * Math.max(0f, ToolStack.getAttackDamage(stack)) * ToolStack.efficiency(stack);
-        }
         boolean hit = false;
         if (target instanceof LivingEntity living && living != this.getOwner()) {
-            hit = living.hurt(this.damageSources().thrown(this, this.getOwner()), damage);
+            hit = living.hurt(this.damageSources().thrown(this, this.getOwner()), this.damage);
         }
         if (!this.level().isClientSide()) {
-            if (RangedUpgrades.hasReclaim(stack)) {
+            if (this.pickupAllowed && RangedUpgrades.hasReclaim(stack)) {
                 this.dropItem(stack, true);
-            } else if (!hit && !stack.isEmpty()) {
+            } else if (!hit && this.pickupAllowed && !stack.isEmpty()) {
                 this.dropItem(stack, false);
             }
             this.level().broadcastEntityEvent(this, (byte) 3);
@@ -86,6 +85,10 @@ public class ThrownShuriken extends ThrowableItemProjectile {
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
         if (!this.level().isClientSide()) {
+            if (!this.pickupAllowed) {
+                this.discard();
+                return;
+            }
             this.inGround = true;
             this.pickupDelay = 10;
             this.setDeltaMovement(Vec3.ZERO);
@@ -97,13 +100,12 @@ public class ThrownShuriken extends ThrowableItemProjectile {
     protected void onHit(HitResult result) {
         super.onHit(result);
         if (this.level().isClientSide() || result.getType() == HitResult.Type.BLOCK) return;
-        // Entity hit: onHitEntity already handled the item drop.
         this.discard();
     }
 
     @Override
     public void playerTouch(Player player) {
-        if (this.level().isClientSide() || !this.inGround || this.pickupDelay > 0 || player.isSpectator()) return;
+        if (this.level().isClientSide() || !this.inGround || !this.pickupAllowed || this.pickupDelay > 0 || player.isSpectator()) return;
         ItemStack stack = this.getItem().copy();
         if (stack.isEmpty()) return;
         if (player.getInventory().add(stack)) {
@@ -125,6 +127,8 @@ public class ThrownShuriken extends ThrowableItemProjectile {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("in_ground", this.inGround);
         tag.putInt("pickup_delay", this.pickupDelay);
+        tag.putFloat("damage", this.damage);
+        tag.putBoolean("pickup_allowed", this.pickupAllowed);
     }
 
     @Override
@@ -132,5 +136,7 @@ public class ThrownShuriken extends ThrowableItemProjectile {
         super.readAdditionalSaveData(tag);
         this.inGround = tag.getBoolean("in_ground");
         this.pickupDelay = tag.getInt("pickup_delay");
+        this.damage = tag.getFloat("damage");
+        this.pickupAllowed = tag.getBoolean("pickup_allowed");
     }
 }

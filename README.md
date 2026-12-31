@@ -49,10 +49,14 @@ Quiver and Ballista upgrades use the normal `COMBAT` role. Other combat tools ca
 
 ## Ammo and recovery
 
-Shurikens and arrows are single-use ammo. They do not use durability. Javelins are reusable weapons; throw one and pick it back up.
-Shurikens and javelins stick in blocks and can be picked up. Modular arrows stick in blocks like vanilla arrows.
-On an entity hit, shurikens and arrows are normally lost. With `reclaim` (or the Netherite upgrade), they drop as items that never despawn.
-Javelins always drop as items on an entity hit.
+Shurikens and Modular Arrows use the Tinkers 1.12 ammo model: stack size 1, durability is ammo, and 10 durability is spent per throw or shot.
+The arrow or shuriken stays in your inventory or quiver and becomes broken at 0 durability. Repair it at the Hephaestus tables.
+A paid shot creates an impact projectile with 10 durability (1 ammo). It sticks in a block or drops, and can be picked up.
+A shot that costs no durability, such as a creative or indestructible shot, creates a non-pickup projectile copy so it cannot duplicate items.
+Javelins are reusable durability weapons. They stick in blocks and can be picked up.
+
+Quiver slots hold normal arrows in stacks of 64 (Bulk) or 32 (Trick). Modular Arrows take 1 slot each.
+`reclaim` makes projectiles that would be lost on an entity hit drop as indestructible items. It does not restore durability.
 
 ## Levelling
 

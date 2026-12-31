@@ -1,5 +1,6 @@
 package com.titammods.hephaestus_ranged_weapons.ranged;
 
+import com.titammods.hephaestus_ranged_weapons.item.ModularArrowItem;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -35,8 +36,13 @@ public class QuiverContainer implements Container {
         return trickSlots;
     }
 
-    private int sizeFor(int slot) {
+    public int slotLimit(int slot, ItemStack stack) {
+        if (stack.getItem() instanceof ModularArrowItem) return 1;
         return slot < bulkSlots ? QuiverData.BULK_LIMIT : QuiverData.TRICK_LIMIT;
+    }
+
+    private int sizeFor(int slot, ItemStack stack) {
+        return slotLimit(slot, stack);
     }
 
     @Override
@@ -79,7 +85,7 @@ public class QuiverContainer implements Container {
     @Override
     public void setItem(int slot, ItemStack stack) {
         if (slot < 0) return;
-        ItemStack stored = stack.isEmpty() ? ItemStack.EMPTY : stack.copyWithCount(Math.min(stack.getCount(), sizeFor(slot)));
+        ItemStack stored = stack.isEmpty() ? ItemStack.EMPTY : stack.copyWithCount(Math.min(stack.getCount(), sizeFor(slot, stack)));
         if (slot < bulkSlots) {
             if (slot < bulk.size()) bulk.set(slot, stored);
         } else {
@@ -96,7 +102,10 @@ public class QuiverContainer implements Container {
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return QuiverStorage.hasQuiver(tool) && com.titammods.hephaestus_ranged_weapons.item.RangedAmmo.ARROWS.test(stack);
+        if (!QuiverStorage.hasQuiver(tool) || !com.titammods.hephaestus_ranged_weapons.item.RangedAmmo.isUsableAmmo(stack)) return false;
+        ItemStack existing = getItem(slot);
+        if (!existing.isEmpty() && (existing.getItem() instanceof ModularArrowItem || stack.getItem() instanceof ModularArrowItem)) return false;
+        return true;
     }
 
     @Override
