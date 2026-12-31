@@ -1,5 +1,6 @@
 package com.titammods.hephaestus_ranged_weapons.entity;
 
+import com.titammods.hephaestus_ranged_weapons.ranged.RangedUpgrades;
 import com.titammods.hephaestus_ranged_weapons.registry.RangedEntities;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -127,6 +128,7 @@ public class ThrownTool extends ThrowableItemProjectile {
             if (!stack.isEmpty()) {
                 ItemEntity entity = new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), stack.copy());
                 entity.setDefaultPickUpDelay();
+                if (RangedUpgrades.hasReclaim(stack) || RangedUpgrades.hasReclaim(this.xpWeapon)) entity.setUnlimitedLifetime();
                 this.level().addFreshEntity(entity);
             }
         }

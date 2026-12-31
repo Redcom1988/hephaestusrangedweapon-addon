@@ -1,6 +1,7 @@
 package com.titammods.hephaestus_ranged_weapons.item;
 
 import com.titammods.hephaestus_ranged_weapons.entity.ModularArrow;
+import com.titammods.hephaestus_ranged_weapons.ranged.RangedUpgrades;
 import com.titammods.hephaestus_tools.api.item.IModifiable;
 import com.titammods.hephaestus_tools.materials.Material;
 import com.titammods.hephaestus_tools.materials.MaterialId;
@@ -43,7 +44,7 @@ public class ModularArrowItem extends ArrowItem implements IModifiable {
 
     @Override
     public AbstractArrow createArrow(Level level, ItemStack ammo, LivingEntity owner, @Nullable ItemStack weapon) {
-        return new ModularArrow(level, owner, ammo, weapon, 2.0 + bonusDamage(ammo));
+        return new ModularArrow(level, owner, ammo, weapon, 2.0 + bonusDamage(ammo), RangedUpgrades.hasReclaim(ammo));
     }
 
     @Override

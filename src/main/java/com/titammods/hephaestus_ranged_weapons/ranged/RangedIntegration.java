@@ -86,6 +86,7 @@ public class RangedIntegration implements ToolsExtension {
         out.accept(RangedUpgrades.BULK_QUIVER, (stats, level) -> {});
         out.accept(RangedUpgrades.TRICK_QUIVER, (stats, level) -> {});
         out.accept(RangedUpgrades.BALLISTA, (stats, level) -> {});
+        out.accept(RangedUpgrades.RECLAIM, (stats, level) -> {});
     }
 
     @Override

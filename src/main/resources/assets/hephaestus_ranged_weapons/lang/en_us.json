@@ -68,5 +68,10 @@
   "gui.hephaestus_tools.upgrade.ballista.desc": "Hold a melee or harvest tool in your other hand and draw a longbow. The bow fires that tool. Longbow only.",
   "modifier.hephaestus_ranged_weapons.ballista": "Ballista",
   "modifier.hephaestus_ranged_weapons.ballista.desc": "Fires your other held tool from a longbow.",
-  "container.hephaestus_ranged_weapons.quiver": "Quiver"
+  "container.hephaestus_ranged_weapons.quiver": "Quiver",
+  "upgrade.hephaestus_ranged_weapons.reclaim": "Reclaim",
+  "upgrade.hephaestus_ranged_weapons.reclaim.desc": "Thrown projectiles are never lost.",
+  "gui.hephaestus_tools.upgrade.reclaim.desc": "Thrown shurikens, arrows, and javelins drop as indestructible items after hitting an entity. Stuck projectiles can be picked up. Also works with the Netherite upgrade.",
+  "modifier.hephaestus_ranged_weapons.reclaim": "Reclaim",
+  "modifier.hephaestus_ranged_weapons.reclaim.desc": "Thrown projectiles are never lost."
 }

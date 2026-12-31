@@ -34,6 +34,7 @@ New parts: `bow_limb`, `bowstring`, `arrow_head`, and `fletching`. Each has a ca
 - `bulk_quiver` (max 3): adds 2 quiver slots of 64 arrows per level. Used after your inventory arrows run out.
 - `trick_quiver` (max 1): adds three quiver slots of 32 arrows each.
 - `ballista` (max 1): a longbow fires the tool in your other hand. It deals 3 durability damage to that tool. Longbow only.
+- `reclaim` (max 1): thrown shurikens, arrows, and javelins drop as indestructible items after hitting an entity. The Netherite upgrade also enables this.
 
 ### Quiver controls
 
@@ -45,6 +46,13 @@ New parts: `bow_limb`, `bowstring`, `arrow_head`, and `fletching`. Each has a ca
 Built-in Hephaestus Tools upgrades and material stats also apply.
 `Sharpness` adds melee damage, which feeds the projectile damage formula. `Flame` sets fired projectiles on fire.
 Quiver and Ballista upgrades use the normal `COMBAT` role. Other combat tools can take them, but only bows, crossbows, and the longbow use their effects.
+
+## Ammo and recovery
+
+Shurikens and arrows are single-use ammo. They do not use durability. Javelins are reusable weapons; throw one and pick it back up.
+Shurikens and javelins stick in blocks and can be picked up. Modular arrows stick in blocks like vanilla arrows.
+On an entity hit, shurikens and arrows are normally lost. With `reclaim` (or the Netherite upgrade), they drop as items that never despawn.
+Javelins always drop as items on an entity hit.
 
 ## Levelling
 

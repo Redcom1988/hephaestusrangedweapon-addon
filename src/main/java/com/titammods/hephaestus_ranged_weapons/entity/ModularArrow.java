@@ -8,10 +8,12 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
 
 /** Projectile built from a real Modular Arrow stack. It keeps the stack for pickup and rendering. */
 public class ModularArrow extends AbstractArrow implements ItemSupplier {
@@ -19,15 +21,18 @@ public class ModularArrow extends AbstractArrow implements ItemSupplier {
     private static final EntityDataAccessor<ItemStack> STACK =
             SynchedEntityData.defineId(ModularArrow.class, EntityDataSerializers.ITEM_STACK);
     private ItemStack xpWeapon = ItemStack.EMPTY;
+    private boolean reclaim = false;
+    private boolean reclaimedDrop = false;
 
     public ModularArrow(EntityType<? extends ModularArrow> type, Level level) {
         super(type, level);
     }
 
-    public ModularArrow(Level level, LivingEntity owner, ItemStack ammo, ItemStack weapon, double baseDamage) {
+    public ModularArrow(Level level, LivingEntity owner, ItemStack ammo, ItemStack weapon, double baseDamage, boolean reclaim) {
         super(RangedEntities.MODULAR_ARROW.get(), owner, level, ammo.copyWithCount(1), weapon);
         this.setItemStack(ammo.copyWithCount(1));
         this.xpWeapon = weapon == null ? ItemStack.EMPTY : weapon.copy();
+        this.reclaim = reclaim;
         this.setBaseDamage(baseDamage);
     }
 
@@ -62,8 +67,24 @@ public class ModularArrow extends AbstractArrow implements ItemSupplier {
     }
 
     @Override
+    protected void onHitEntity(EntityHitResult result) {
+        super.onHitEntity(result);
+        if (this.reclaim && !this.level().isClientSide() && !this.reclaimedDrop) {
+            this.reclaimedDrop = true;
+            ItemStack stack = this.getItem().copy();
+            if (!stack.isEmpty()) {
+                ItemEntity drop = new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), stack);
+                drop.setDefaultPickUpDelay();
+                drop.setUnlimitedLifetime();
+                this.level().addFreshEntity(drop);
+            }
+        }
+    }
+
+    @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putBoolean("reclaim", this.reclaim);
     }
 
     @Override
@@ -71,5 +92,6 @@ public class ModularArrow extends AbstractArrow implements ItemSupplier {
         super.readAdditionalSaveData(tag);
         this.setItemStack(this.getPickupItemStackOrigin());
         if (this.xpWeapon.isEmpty()) this.xpWeapon = this.getPickupItemStackOrigin().copy();
+        this.reclaim = tag.getBoolean("reclaim");
     }
 }
